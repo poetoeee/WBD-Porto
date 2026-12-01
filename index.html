@@ -1,104 +1,168 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edo's Portfolio</title>
-    <link rel="icon" href="favicon.ico" type="image/ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edo Aprima, Software Engineer</title>
+<meta name="description" content="Edo Aprima: software engineer. Informatics at Institut Teknologi Bandung, Fullstack Developer Intern at XLSMART and Research Software Engineer Intern at Nakayama ITB de Labo.">
+<meta name="author" content="Muhammad Edo Raduputu Aprima">
+<meta name="theme-color" content="#F2F1ED">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Edo Aprima, Software Engineer">
+<meta property="og:description" content="Software engineer and photographer. Projects live inside the computer.">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<script>
+  (function () {
+    var t = localStorage.getItem('theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="css/style.css">
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="js/content.js" defer></script>
+<script src="js/main.js" defer></script>
 </head>
 <body>
+<a href="#about" class="skip">Skip to content</a>
 
-    <!-- ── SPLASH PAGE ─────────────────────────────────────────── -->
-    <div id="splash" class="splash">
-        <div class="splash-content">
-            <canvas id="robot-canvas" width="280" height="76" aria-hidden="true"></canvas>
-            <h1 class="splash-name">MUHAMMAD EDO RADUPUTU APRIMA</h1>
-            <p class="splash-sub">Computer Science @ ITB</p>
-            <p class="splash-tagline">
-                <span id="splash-typewriter"></span><span class="splash-cursor">|</span>
-            </p>
-            <nav class="splash-links" aria-label="Social links">
-                <a href="https://github.com/poetoeee" target="_blank" rel="noopener noreferrer" class="splash-icon-btn" title="GitHub">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-                </a>
-                <a href="https://linkedin.com/in/muhammadedo" target="_blank" rel="noopener noreferrer" class="splash-icon-btn" title="LinkedIn">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                </a>
-                <a href="mailto:muhammadedo017@gmail.com" class="splash-icon-btn" title="Email">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                </a>
-            </nav>
-            <button id="enter-terminal" class="enter-terminal-btn">&gt; ENTER TERMINAL _</button>
-        </div>
-    </div>
+<!-- ── INTRO ─────────────────────────────────────────────────── -->
+<div class="intro" id="intro" aria-hidden="true">
+  <svg class="sig" data-sig></svg>
+</div>
 
-    <!-- ── TERMINAL ────────────────────────────────────────────── -->
-    <div id="terminal-window" class="terminal-window" hidden>
-        <header class="terminal-header">
-            <div class="header-buttons">
-                <span class="button close"    title="Close"></span>
-                <span class="button minimize" title="Minimize"></span>
-                <span class="button maximize" title="Maximize"></span>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-label" id="c-label"></span></div>
+
+<!-- ── HEADER ────────────────────────────────────────────────── -->
+<header class="header up">
+  <a href="#top" class="who">Edo Aprima</a>
+  <nav class="menu" aria-label="Sections">
+    <a href="#about" class="ul">About</a>
+    <a href="#experience" class="ul">Experience</a>
+    <a href="#photos" class="ul">Photos</a>
+    <a href="#contact" class="ul">Contact</a>
+  </nav>
+  <div class="header-r">
+    <a href="#portfolio" class="ul">Portfolio ↗</a>
+    <button id="theme-btn" class="up ul" aria-label="Toggle colour theme">Dark</button>
+  </div>
+</header>
+
+<main id="top" tabindex="-1">
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-l rv">
+    <h1><span data-swap>Edo,</span> software engineer.</span></h1>
+    <dl class="hero-meta">
+      <dt class="up">Now</dt><dd>Fullstack Developer Intern, XLSMART<br>Research Software Engineer Intern, Nakayama ITB de Labo</dd>
+      <dt class="up">Study</dt><dd>Informatics, Institut Teknologi Bandung</dd>
+    </dl>
+  </div>
+  <!-- Zoomed-in computer: half of it peeks in from the right. Hover wakes it, click zooms in. -->
+  <div class="hero-r">
+    <a href="#portfolio" class="device peek" id="mini-device" data-label="Open" data-cursor="big" aria-label="Open portfolio: projects, tech stack and awards">
+      <div class="bezel">
+        <div class="screen">
+          <div class="peek-home" id="peek-home" aria-hidden="true"></div>
+          <div class="lock">
+            <div class="lock-in">
+              <div class="lock-time" id="lock-time">--:--</div>
+              <div class="lock-date" id="lock-date"></div>
+              <div class="lock-bar"><span class="up touch-only">Tap to open</span></div>
             </div>
-            <p class="header-title">Muhammad Edo Raduputu Aprima   </p>
-        </header>
-
-        <main id="terminal-body" class="terminal-body">
-            <div id="output"></div>
-            <div class="input-line" id="input-line">
-                <span class="prompt" id="prompt-display">edo@portfolio:~$</span>
-                <input
-                    type="text"
-                    id="terminal-input"
-                    autocomplete="off"
-                    spellcheck="false"
-                    autocorrect="off"
-                    autocapitalize="off"
-                    aria-label="Terminal input"
-                >
-            </div>
-        </main>
-
-        <nav class="mobile-commands" id="mobile-commands" aria-label="Quick commands">
-            <button onclick="runMobileCmd('ls')">ls</button>
-            <button onclick="runMobileCmd('cd ~')">~ home</button>
-            <button onclick="runMobileCmd('cd projects')">projects</button>
-            <button onclick="runMobileCmd('whoami')">whoami</button>
-            <button onclick="runMobileCmd('tree')">tree</button>
-            <button onclick="runMobileCmd('help')">help</button>
-            <button onclick="runMobileCmd('clear')">clear</button>
-        </nav>
-    </div>
-
-    <!-- Hover Card Preview -->
-    <div id="hover-card" class="hover-card" hidden>
-        <div class="hc-img-wrap" id="hc-img-wrap">
-            <img id="hc-img" src="" alt="">
+            <canvas class="bot" id="bot" aria-hidden="true"></canvas>
+          </div>
         </div>
-        <p class="hc-title" id="hc-title"></p>
-        <p class="hc-desc"  id="hc-desc"></p>
-        <div class="hc-badges" id="hc-badges"></div>
-    </div>
+      </div>
+      <div class="neck"></div><div class="base"></div>
+    </a>
+  </div>
+</section>
 
-    <!-- Project Viewer Modal -->
-    <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" hidden>
-        <div id="modal-window" class="modal-window">
-            <div class="modal-titlebar" id="modal-titlebar">
-                <div class="modal-ctrl">
-                    <span class="modal-btn modal-close" id="modal-close-btn" title="Close (Esc)"></span>
-                    <span class="modal-btn modal-min"   title="Minimize"></span>
-                    <span class="modal-btn modal-max"   title="Maximize"></span>
-                </div>
-                <span class="modal-title" id="modal-title">project-viewer</span>
-            </div>
-            <div class="modal-body" id="modal-body"></div>
+<!-- ── ABOUT ─────────────────────────────────────────────────── -->
+<section class="sec" id="about" tabindex="-1">
+  <h2 class="sec-label up rv">About</h2>
+  <div class="rv">
+    <p class="about-text">I'm a final-year Informatics student at ITB. Most of my work is building software end to end, from the interface people use to the systems behind it.</p>
+    <p class="about-text">When I'm not at a desk, I'm out on a <span class="hl hl-run" data-pix="shoe">run</span>, on a <span class="hl hl-bad" data-pix="shuttle">badminton</span> court, or taking <a href="#photos" class="hl hl-photo" data-pix="camera">photos</a> of wherever I end up.</p>
+    <dl class="facts">
+      <div><dt class="up">Work</dt><dd>Fullstack Dev</dd></div>
+      <div><dt class="up">Also into</dt><dd>AI / ML</dd></div>
+      <div><dt class="up">Off-screen</dt><dd>Badminton, running, photography</dd></div>
+      <div><dt class="up">Languages</dt><dd>Indonesian, English</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE (rows come from js/content.js) ─────────────── -->
+<section class="sec" id="experience" tabindex="-1">
+  <h2 class="sec-label up rv">Experience</h2>
+  <div class="rv" id="xp"></div>
+</section>
+
+<!-- ── PHOTOS (photos come from js/content.js) ───────────────── -->
+<section class="sec photos" id="photos" tabindex="-1">
+  <div class="photos-head rv">
+    <h2 class="up">Photos</h2>
+    <span class="up muted touch-only">Drag</span>
+  </div>
+  <div class="field" id="field" data-label="Drag" tabindex="0" role="region" aria-label="Photos. Drag, or use arrow keys. Enter opens the viewer."></div>
+</section>
+
+<!-- ── CONTACT (links come from js/content.js) ───────────────── -->
+<section class="sec contact" id="contact" tabindex="-1">
+  <h2 class="sec-label up rv">Contact</h2>
+  <div class="rv">
+    <p class="hello" data-swap>Say hello.</p>
+    <div class="contact-row" id="contact-links"></div>
+  </div>
+</section>
+</main>
+
+<footer class="up">
+  <div>© <span id="year">2026</span></div>
+  <div class="r"><a href="#top" class="ul">Back to top</a></div>
+</footer>
+
+<!-- ── EXPERIENCE logo popup (desktop hover) ─────────────────── -->
+<div class="xp-pop" id="xp-pop" aria-hidden="true"></div>
+
+<!-- ── PORTFOLIO (the big computer) ──────────────────────────── -->
+<div class="pf" id="pf" role="dialog" aria-modal="true" aria-label="Portfolio" aria-hidden="true">
+  <div class="pf-bg"></div>
+  <div class="pf-bar up">
+    <button id="pf-close">← Back</button>
+  </div>
+  <div class="device" id="big-device">
+    <div class="bezel">
+      <div class="screen">
+        <div class="os">
+          <div class="os-status"><span class="js-os-clock">--- --:--</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".6"/></svg>
+          </div>
+          <div class="os-head"><button class="back" id="os-back" hidden>‹ Back</button><h2 id="os-title">Home</h2></div>
+          <div class="os-body" id="os-body" tabindex="-1" data-lenis-prevent></div>
+          <div class="os-nav">
+            <button id="os-nav-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button id="os-nav-home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></button>
+          </div>
         </div>
+      </div>
     </div>
+    <div class="neck"></div><div class="base"></div>
+  </div>
+</div>
 
-    <script src="script.js"></script>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <div class="lb-top up"><span id="lb-no"></span><button id="lb-close" class="ul">Close</button></div>
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-bottom up"><button id="lb-prev" class="ul">Prev</button><span id="lb-cap" class="muted"></span><button id="lb-next" class="ul">Next</button></div>
+</div>
+
+
+<noscript><p style="padding:20px">This site needs JavaScript for the portfolio computer and photos. Email: muhammadedo017@gmail.com</p></noscript>
 </body>
 </html>
