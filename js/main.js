@@ -267,8 +267,6 @@ const coin = (c, rank, k) => `<div class="coin" style="--c:${esc(c.c)};--k:${k}"
     <div class="coin-face back"><span>${rank}</span></div>
   </div></div></div>`;
 
-const seriesBlurb = name => (typeof SERIES !== 'undefined' && SERIES[name]) || '';
-
 /* projects index: the hovered row's cover follows the pointer */
 let peekRow = null;
 osBody.addEventListener('pointermove', e => {
@@ -306,32 +304,14 @@ const ROUTES = {
     </div>
     <div class="apps">${APPS.map(a => `<button class="app" data-app="${a.id}"><span class="app-ico ${a.tone || ''}">${ico(a.id)}</span>${a.name}</button>`).join('')}</div>` }),
 
-  /* Projects: a series (several editions of one project) sits on top as a stack
-     of prints; everything else is an index grouped by year. On hover-capable
-     screens a preview of the cover follows the pointer over the index. */
+  /* Projects: an index grouped by year. On hover-capable screens a preview of
+     the cover follows the pointer over the rows. */
   projects: () => {
     const all = PROJECTS.map((p, i) => ({ p, i }));
     const count = c => all.filter(({ p }) => c === 'All' || p.cat === c).length;
     const cats = ['All', ...new Set(PROJECTS.map(p => p.cat))];
     const list = all.filter(({ p }) => projFilter === 'All' || p.cat === projFilter);
-    const seriesNames = [...new Set(list.filter(({ p }) => p.series).map(({ p }) => p.series))];
-    const rest = list.filter(({ p }) => !p.series);
-    const years = [...new Set(rest.map(({ p }) => p.year))].sort((a, b) => b - a);
-    const series = name => {
-      const eds = list.filter(({ p }) => p.series === name);
-      return `<div class="series">
-        <div class="series-text">
-          <div class="series-k">Series · ${esc(eds[0].p.year)} · ${eds.length} editions</div>
-          <h3>${esc(name)}</h3>
-          <p>${esc(seriesBlurb(name))}</p>
-          <div class="series-eds">${eds.map(({ p, i }) => `<button class="sed" data-project="${i}">${esc(p.edition || p.title)} <span aria-hidden="true">›</span></button>`).join('')}</div>
-        </div>
-        <div class="prints" style="--n:${eds.length}">${eds.map(({ p, i }, k) => `
-          <button class="print" data-project="${i}" style="--k:${k - (eds.length - 1) / 2}" aria-label="${esc(p.title)}">
-            <img ${imgAttrs(projectImg(p), 'proj-' + (i + 1), 640, 280)} alt="" loading="lazy"><span>${esc(p.edition || p.title)}</span>
-          </button>`).join('')}</div>
-      </div>`;
-    };
+    const years = [...new Set(list.map(({ p }) => p.year))].sort((a, b) => b - a);
     const row = ({ p, i }) => `
       <button class="prow" data-project="${i}" data-peek="${esc(projectImg(p))}">
         <span class="pn">${pad2(i + 1)}</span>
@@ -342,9 +322,8 @@ const ROUTES = {
       </button>`;
     return { title: 'Projects', html: `
       <div class="chips" role="group" aria-label="Filter projects">${cats.map(c => `<button class="chip${c === projFilter ? ' on' : ''}" data-filter="${esc(c)}" aria-pressed="${c === projFilter}">${esc(c)}<span>${count(c)}</span></button>`).join('')}</div>
-      ${seriesNames.map(series).join('')}
       <div class="plist">${years.map(y => {
-        const rows = rest.filter(({ p }) => p.year === y);
+        const rows = list.filter(({ p }) => p.year === y);
         return `<section class="pyear"><h4><span>${esc(y)}</span><small>${rows.length} project${rows.length > 1 ? 's' : ''}</small></h4>${rows.map(row).join('')}</section>`;
       }).join('')}<div class="ppeek" aria-hidden="true"><img alt=""></div></div>` };
   },

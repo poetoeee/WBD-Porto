@@ -271,24 +271,6 @@ footer .r { text-align: right; }
 .chip.on { background: var(--os-ink); color: var(--os-bg); border-color: var(--os-ink); }
 .chip.on span { background: rgba(255,255,255,.16); color: inherit; }
 
-/* series card: text on the left, the editions as a stack of prints that fans out */
-.series { display: grid; grid-template-columns: 1fr 1.15fr; gap: 10px; align-items: center; margin-bottom: 26px; padding: 22px 8px 22px 22px; border-radius: 16px; background: var(--os-bg-2); overflow: hidden; }
-.series-k { font: 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--os-muted); }
-.series h3 { margin: 10px 0 8px; font-family: var(--display); font-weight: var(--dw); font-size: clamp(26px, 3vw, 34px); line-height: 1; letter-spacing: -.03em; }
-.series p { margin: 0 0 16px; max-width: 36ch; color: var(--os-muted); font-size: 13.5px; line-height: 1.5; }
-.series-eds { display: flex; flex-wrap: wrap; gap: 6px; }
-.sed { padding: 6px 10px; border-radius: 8px; background: var(--os-bg); border: 1px solid var(--os-line); font-size: 12.5px; transition: border-color .2s, transform .3s var(--ease); }
-.sed span { color: var(--os-muted); }
-.sed:hover { border-color: var(--os-ink); transform: translateY(-1px); }
-.prints { position: relative; height: 210px; }
-.print { position: absolute; left: 50%; top: 50%; width: 62%; padding: 7px 7px 26px; background: #fff; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 14px 30px -12px rgba(0,0,0,.35); text-align: left;
-  translate: calc(-50% + var(--k) * 34px) calc(-50% + var(--k) * var(--k) * 6px); rotate: calc(var(--k) * 7deg); transition: translate .6s var(--ease), rotate .6s var(--ease), scale .4s var(--ease); }
-.print img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; background: #eee; }
-.print span { position: absolute; left: 9px; bottom: 7px; font: 11px/1 var(--pixel); color: #222; letter-spacing: .02em; }
-.prints:hover .print { translate: calc(-50% + var(--k) * 74px) calc(-50% + var(--k) * var(--k) * 12px); rotate: calc(var(--k) * 4deg); }
-.prints .print:hover { scale: 1.06; z-index: 5; }
-.print:focus-visible { outline: 2px solid var(--os-ink); outline-offset: 3px; }
-
 /* index grouped by year */
 .plist { position: relative; }
 .pyear + .pyear { margin-top: 22px; }
@@ -313,7 +295,6 @@ footer .r { text-align: right; }
   .prow .pn, .prow .pc { display: none; }
   .prow .pthumb { display: block; width: 64px; height: 44px; object-fit: cover; border-radius: 6px; }
   .ppeek { display: none; }
-  .prints:hover .print { translate: calc(-50% + var(--k) * 34px) calc(-50% + var(--k) * var(--k) * 6px); rotate: calc(var(--k) * 7deg); }
 }
 
 /* project detail */
@@ -449,9 +430,6 @@ footer .r { text-align: right; }
   .banner { flex-direction: column; align-items: flex-start; }
   .apps { grid-template-columns: repeat(4, 1fr); }
   .app-ico { width: 58px; height: 58px; }
-  .series { grid-template-columns: 1fr; padding: 18px; }
-  .prints { order: -1; height: 170px; }
-  .print { width: 66%; }
   .spec { grid-template-columns: 1fr 1fr; }
   .spec > div.wide { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--os-line); }
   .awards { grid-template-columns: 1fr; }

@@ -54,15 +54,10 @@ const PHOTOS = [
   { src: 'assets/images/photos/08.jpg', shape: 'portrait', alt: 'Stone gateway covered in pink bougainvillea' },
 ];
 
-/* One line shown on the series card above the project list. */
-const SERIES = {
-  'Smart Presentation': "Nakayama's interactive 3D product showcase, rebuilt for exhibitions in Jakarta, the Czech Republic and Uzbekistan.",
-};
-
 /* Portfolio > Projects. Newest first. cat is used for the filter chips.
    img defaults to assets/images/projects/<slug>.jpg when left out.
-   Projects with the same `series` are shown together as a stack of prints
-   at the top of the list; `edition` is the label on each print. */
+   Projects with the same `series` get an edition switcher on their detail
+   page; `edition` is the label on that switcher. */
 const PROJECTS = [
   { slug: 'sp-uzexpo', series: 'Smart Presentation', edition: 'Uzbekistan', title: 'Smart Presentation: UzExpo', year: '2026', cat: '3D',
     summary: "Exhibition edition of Nakayama's interactive 3D showcase for an energy expo in Uzbekistan, built around the company's container micro-hydro unit.",
