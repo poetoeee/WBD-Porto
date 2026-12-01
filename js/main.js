@@ -267,6 +267,25 @@ const coin = (c, rank, k) => `<div class="coin" style="--c:${esc(c.c)};--k:${k}"
     <div class="coin-face back"><span>${rank}</span></div>
   </div></div></div>`;
 
+const seriesBlurb = name => (typeof SERIES !== 'undefined' && SERIES[name]) || '';
+
+/* projects index: the hovered row's cover follows the pointer */
+let peekRow = null;
+osBody.addEventListener('pointermove', e => {
+  const list = e.target.closest('.plist');
+  const peekEl = list && $('.ppeek', list);
+  if (!peekEl || e.pointerType !== 'mouse') return;
+  const row = e.target.closest('[data-peek]');
+  if (!row) { peekEl.classList.remove('on'); peekRow = null; return; }
+  if (row !== peekRow) { peekRow = row; $('img', peekEl).src = row.dataset.peek; }
+  const r = list.getBoundingClientRect();
+  peekEl.style.setProperty('--x', (e.clientX - r.left) + 'px');
+  peekEl.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  peekEl.style.setProperty('--r', Math.max(-6, Math.min(6, e.movementX * .6)).toFixed(1) + 'deg');
+  peekEl.classList.add('on');
+});
+osBody.addEventListener('pointerleave', () => { const p = $('.ppeek', osBody); p && p.classList.remove('on'); peekRow = null; });
+
 /* awards: cards lean toward the pointer (coins tilt, the orbit scene parallaxes) */
 osBody.addEventListener('pointermove', e => {
   const card = e.target.closest('[data-tilt]');
@@ -287,29 +306,65 @@ const ROUTES = {
     </div>
     <div class="apps">${APPS.map(a => `<button class="app" data-app="${a.id}"><span class="app-ico ${a.tone || ''}">${ico(a.id)}</span>${a.name}</button>`).join('')}</div>` }),
 
+  /* Projects: a series (several editions of one project) sits on top as a stack
+     of prints; everything else is an index grouped by year. On hover-capable
+     screens a preview of the cover follows the pointer over the index. */
   projects: () => {
+    const all = PROJECTS.map((p, i) => ({ p, i }));
+    const count = c => all.filter(({ p }) => c === 'All' || p.cat === c).length;
     const cats = ['All', ...new Set(PROJECTS.map(p => p.cat))];
-    const list = PROJECTS.map((p, i) => ({ p, i })).filter(({ p }) => projFilter === 'All' || p.cat === projFilter);
+    const list = all.filter(({ p }) => projFilter === 'All' || p.cat === projFilter);
+    const seriesNames = [...new Set(list.filter(({ p }) => p.series).map(({ p }) => p.series))];
+    const rest = list.filter(({ p }) => !p.series);
+    const years = [...new Set(rest.map(({ p }) => p.year))].sort((a, b) => b - a);
+    const series = name => {
+      const eds = list.filter(({ p }) => p.series === name);
+      return `<div class="series">
+        <div class="series-text">
+          <div class="series-k">Series · ${esc(eds[0].p.year)} · ${eds.length} editions</div>
+          <h3>${esc(name)}</h3>
+          <p>${esc(seriesBlurb(name))}</p>
+          <div class="series-eds">${eds.map(({ p, i }) => `<button class="sed" data-project="${i}">${esc(p.edition || p.title)} <span aria-hidden="true">›</span></button>`).join('')}</div>
+        </div>
+        <div class="prints" style="--n:${eds.length}">${eds.map(({ p, i }, k) => `
+          <button class="print" data-project="${i}" style="--k:${k - (eds.length - 1) / 2}" aria-label="${esc(p.title)}">
+            <img ${imgAttrs(projectImg(p), 'proj-' + (i + 1), 640, 280)} alt="" loading="lazy"><span>${esc(p.edition || p.title)}</span>
+          </button>`).join('')}</div>
+      </div>`;
+    };
+    const row = ({ p, i }) => `
+      <button class="prow" data-project="${i}" data-peek="${esc(projectImg(p))}">
+        <span class="pn">${pad2(i + 1)}</span>
+        <img class="pthumb" ${imgAttrs(projectImg(p), 'proj-' + (i + 1), 200, 136)} alt="" loading="lazy">
+        <span class="pt"><b>${esc(p.title)}</b><small>${esc(p.tech.slice(0, 3).join(' · '))}</small></span>
+        <span class="pc">${esc(p.cat)}</span>
+        <span class="chev" aria-hidden="true">↗</span>
+      </button>`;
     return { title: 'Projects', html: `
-      <div class="chips" role="group" aria-label="Filter projects">${cats.map(c => `<button class="chip${c === projFilter ? ' on' : ''}" data-filter="${esc(c)}" aria-pressed="${c === projFilter}">${esc(c)}</button>`).join('')}</div>
-      <div class="rows">${list.map(({ p, i }) => `
-        <button class="prow" data-project="${i}">
-          <img ${imgAttrs(projectImg(p), 'proj-' + (i + 1), 200, 136)} alt="" loading="lazy">
-          <span><b>${esc(p.title)}</b><small>${esc(p.cat)} · ${esc(p.year)} · ${esc(p.tech.slice(0, 3).join(', '))}</small></span>
-          <span class="chev" aria-hidden="true">›</span>
-        </button>`).join('')}</div>` };
+      <div class="chips" role="group" aria-label="Filter projects">${cats.map(c => `<button class="chip${c === projFilter ? ' on' : ''}" data-filter="${esc(c)}" aria-pressed="${c === projFilter}">${esc(c)}<span>${count(c)}</span></button>`).join('')}</div>
+      ${seriesNames.map(series).join('')}
+      <div class="plist">${years.map(y => {
+        const rows = rest.filter(({ p }) => p.year === y);
+        return `<section class="pyear"><h4><span>${esc(y)}</span><small>${rows.length} project${rows.length > 1 ? 's' : ''}</small></h4>${rows.map(row).join('')}</section>`;
+      }).join('')}<div class="ppeek" aria-hidden="true"><img alt=""></div></div>` };
   },
 
   project: i => {
     const p = PROJECTS[i];
-    return { title: p.title, html: `<div class="detail">
+    const eds = p.series ? PROJECTS.map((q, j) => ({ q, j })).filter(({ q }) => q.series === p.series) : [];
+    return { title: p.series || p.title, html: `<div class="detail">
+      ${eds.length ? `<div class="eds" role="group" aria-label="${esc(p.series)} editions">${eds.map(({ q, j }) => `<button class="ed${j === i ? ' on' : ''}" data-project="${j}" aria-pressed="${j === i}">${esc(q.edition || q.title)}</button>`).join('')}</div>` : ''}
       <img class="cover" ${imgAttrs(projectImg(p), 'proj-' + (i + 1), 1400, 700)} alt="${esc(p.title)} screenshot">
-      <h3>${esc(p.title)}</h3><div class="meta">${esc(p.cat)} · ${esc(p.year)}</div>
-      <p>${esc(p.summary)}</p>
-      <h4>Highlights</h4><ul>${p.highlights.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-      <h4>Stack</h4><div class="tags">${p.tech.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+      <div class="dhead"><span class="pn">${pad2(i + 1)}</span><h3>${esc(p.title)}</h3></div>
+      <p class="dsum">${esc(p.summary)}</p>
+      <dl class="spec">
+        <div><dt>Year</dt><dd>${esc(p.year)}</dd></div>
+        <div><dt>Type</dt><dd>${esc(p.cat)}</dd></div>
+        <div class="wide"><dt>Stack</dt><dd class="tags">${p.tech.map(t => `<span>${esc(t)}</span>`).join('')}</dd></div>
+      </dl>
+      <h4>What I built</h4><ol class="hl-list">${p.highlights.map(f => `<li>${esc(f)}</li>`).join('')}</ol>
       <div class="links">${p.links.map(l => `<a class="obtn" href="${esc(l.url)}" ${ext}>${esc(l.label)} ↗</a>`).join('')}
-        <button class="obtn ghost" data-project="${(i + 1) % PROJECTS.length}">Next project ›</button></div>
+        <button class="obtn ghost" data-project="${(i + 1) % PROJECTS.length}">Next: ${esc(PROJECTS[(i + 1) % PROJECTS.length].title)} ›</button></div>
     </div>` };
   },
 

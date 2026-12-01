@@ -54,9 +54,28 @@ const PHOTOS = [
   { src: 'assets/images/photos/08.jpg', shape: 'portrait', alt: 'Stone gateway covered in pink bougainvillea' },
 ];
 
+/* One line shown on the series card above the project list. */
+const SERIES = {
+  'Smart Presentation': "Nakayama's interactive 3D product showcase, rebuilt for exhibitions in Jakarta, the Czech Republic and Uzbekistan.",
+};
+
 /* Portfolio > Projects. Newest first. cat is used for the filter chips.
-   img defaults to assets/images/projects/<slug>.jpg when left out. */
+   img defaults to assets/images/projects/<slug>.jpg when left out.
+   Projects with the same `series` are shown together as a stack of prints
+   at the top of the list; `edition` is the label on each print. */
 const PROJECTS = [
+  { slug: 'sp-uzexpo', series: 'Smart Presentation', edition: 'Uzbekistan', title: 'Smart Presentation: UzExpo', year: '2026', cat: '3D',
+    summary: "Exhibition edition of Nakayama's interactive 3D showcase for an energy expo in Uzbekistan, built around the company's container micro-hydro unit.",
+    highlights: ['Guided tour through the inside of the container, with the camera kept from clipping into the machine.', 'Site intro scene and a revamped micro-hydro map.', 'Annotated parts list: every hotspot opens a card with details and media.', 'Auto-rotate that stays on across idle time and model switches.'],
+    tech: ['Three.js', 'GSAP', 'JavaScript', 'PHP'], links: [{ label: 'GitHub', url: 'https://github.com/itbdelaboprogramming/Smart_Presentation_Exhibition_UzExpo_2026-' }] },
+  { slug: 'sp-czech', series: 'Smart Presentation', edition: 'Czech Republic', title: 'Smart Presentation: Czech Republic', year: '2026', cat: '3D',
+    summary: "Exhibition edition for the Czech Republic showing Nakayama's NE100JP and NAS1200T together, with a parts list you can filter by unit and an autoplay tour.",
+    highlights: ['Autoplay tour that flies the camera through every annotated part.', 'Several catalogs and videos per product, with a custom video player and a fit-to-width PDF viewer.', 'Music and voice-over resume where they left off after a video closes.', 'Smoother animation mode after removing label occlusion raycasts.'],
+    tech: ['Three.js', 'GSAP', 'JavaScript', 'PHP'], links: [{ label: 'GitHub', url: 'https://github.com/itbdelaboprogramming/Smart_Presentation_Exhibition_Czech_2026' }] },
+  { slug: 'sp-jakarta', series: 'Smart Presentation', edition: 'Jakarta', title: 'Smart Presentation: Jakarta', year: '2026', cat: '3D',
+    summary: "Exhibition edition for Jakarta featuring Nakayama's ZNS plant. Visitors explore the machine part by part, and the whole build runs offline on the venue machine.",
+    highlights: ['Annotation layer with GSAP camera flights and an outline highlight that keeps the part\'s surface visible.', 'Tagging tool for mapping raw CAD meshes to product parts in bulk.', 'Every dependency bundled locally, so it runs without internet.', 'Per-part voice-over, product PDF and plant video, in English and Japanese.'],
+    tech: ['Three.js', 'GSAP', 'JavaScript', 'PHP'], links: [{ label: 'GitHub', url: 'https://github.com/itbdelaboprogramming/Smart_Presentation_Exhibition_Jakarta_2026' }] },
   { slug: 'nimons360', title: 'Nimons360', year: '2026', cat: 'Mobile',
     summary: 'Kotlin-native Android family safety app with real-time location sharing, live WebSocket presence, FCM push notifications, and offline-capable local storage.',
     highlights: ['Real-time location on an interactive map via WebSocket with live presence.', 'Background location upload while the app is closed.', 'FCM push: manual messages and time-based greetings.', 'OWASP Mobile security analysis and mitigations.'],
@@ -81,7 +100,7 @@ const PROJECTS = [
     summary: 'Storage layer of a from-scratch relational DBMS: block-based binary storage, B+ Tree and hash indexing, buffer pool, and statistics for the cost-based optimizer.',
     highlights: ['read_block / write_block on fixed-size disk blocks.', 'B+ Tree and hash indexes per column.', 'Buffer pool with dirty-block flush on checkpoint.'],
     tech: ['Python', 'Binary I/O', 'B+ Tree'], links: [] },
-  { slug: '3d-catalog', title: '3D Catalog Model Viewer', year: '2025', cat: 'Web',
+  { slug: '3d-catalog', title: '3D Catalog Model Viewer', year: '2025', cat: '3D',
     summary: 'Browser-based 3D model catalog and viewer built at Nakayama de Labo: upload, inspect, and annotate models directly in the browser.',
     highlights: ['Auto-generated thumbnails and object hierarchy tree.', 'Annotation system with CRUD and drag & drop.', 'Runtime mesh optimization for faster loading.'],
     tech: ['PHP', 'Three.js', 'SQLite', 'JavaScript'], links: [{ label: 'GitHub', url: 'https://github.com/itbdelaboprogramming/Mockup_Threejs_Php' }] },
